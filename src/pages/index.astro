@@ -1,0 +1,288 @@
+---
+---
+
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~/portfolio</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #8a8a8a;
+      --accent: #ff1e1e;
+      --font: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+    }
+
+    /* Optional subtle scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2px,
+        rgba(255, 255, 255, 0.025) 3px,
+        rgba(255, 255, 255, 0.025) 4px
+      );
+    }
+
+    .shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: boot 0.35s ease forwards;
+    }
+
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+
+    @keyframes boot {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .prompt {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.6ch;
+      height: 1.1em;
+      vertical-align: -0.15em;
+      background: var(--accent);
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Radio tab switching without JS */
+    input[name="tab"] {
+      display: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav label {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav label:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    #tab-about:checked ~ .nav label[for="tab-about"],
+    #tab-projects:checked ~ .nav label[for="tab-projects"],
+	#tab-exp:checked ~ .nav label[for="tab-exp"],
+    #tab-contact:checked ~ .nav label[for="tab-contact"] {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    #tab-about:checked ~ #panel-about,
+    #tab-projects:checked ~ #panel-projects,
+	#tab-exp:checked ~ #panel-exp,
+    #tab-contact:checked ~ #panel-contact {
+      display: block;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.15s ease;
+    }
+
+    details:hover,
+    details[open] {
+      border-color: var(--accent);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "[+] ";
+      color: var(--accent);
+    }
+
+    details[open] summary::before {
+      content: "[-] ";
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <p class="line d1"><span class="prompt">$</span> whoami</p>
+    <h1 class="line d2" style="margin: 0.25rem 0; font-size: 1.5rem;">
+      azrael@0xhyprlarp <span class="cursor" aria-hidden="true"></span>
+    </h1>
+    <p class="line d3" style="color: var(--muted); margin: 0;">
+      Programming & Scripting, Game Dev, Linux & Embedded Tech, Music, Content Creation, Community management, Speciality Coffee & F&B.
+    </p>
+
+    <input type="radio" name="tab" id="tab-about" checked />
+    <input type="radio" name="tab" id="tab-projects" />
+	<input type="radio" name="tab" id="tab-exp" />
+    <input type="radio" name="tab" id="tab-contact" />
+
+    <nav class="nav" aria-label="Sections">
+      <label for="tab-about">./about</label>
+      <label for="tab-projects">./projects</label>
+	  <label for="tab-exp">./exp</label>
+      <label for="tab-contact">./contact</label>
+    </nav>
+
+    <section id="panel-about" class="panel">
+      <p><span class="prompt">&gt;</span> Creative Technologist.</p>
+      <p style="color: var(--muted);">
+        Fast-learning Creative Technologist with hands-on experience in software and
+game development, foundational cybersecurity, and audio/content production.
+Combines technical problem-solving skills with a background in food and
+beverages, community management, and live event facilitation, including
+teaching tabletop games and hosting offline and online quizzes. Thrives in
+cross-functional environments that reward rapid adaptability and clear
+communication.
+      </p>
+    </section>
+
+    <section id="panel-projects" class="panel">
+      <details open>
+        <summary>azdots.sh</summary>
+        <p class="meta">stack: lua, css, bash</p>
+        <p>A minimal, aggressive red-and-black dotfile configuration for Arch Linux built around Hyprland, inspired by Ultrakill. By stripping away bloat and relying on lightweight components, this setup idles at just ~800 MB of RAM.<a href="https://github.com/0xhyprlarp/azdots" target="_blank" rel="noreferrer">Link-here</a></p>
+      </details>
+      <details>
+        <summary>hyakki-chem.html</summary>
+        <p class="meta">status: polishing stage</p>
+        <p>A simple treasure hunt game based on the manga Dororo.<a href="https://hyakki.cac.moe/check" target="_blank" rel="noreferrer">Link-here</a></p>
+      </details>
+    </section>
+
+    <section id="panel-exp" class="panel">
+      <details open>
+        <summary>XGT - Xtreme Gaming Tribe</summary>
+        <p class="meta">Cafe Admin + Creative Ideator [apr '25 - oct '26]</p>
+        <p>Managed high-traffic PC gaming lounge operations, guest relations,
+and floor logistics while ideating engagement concepts and
+promotional activations.
+Served as primary technical point of contact, troubleshooting
+hardware and software faults across PC, PS5, Nintendo Switch, VR, AR,
+and PSVR setups.
+Tested game compatibility and performance for lounge deployment,
+configuring and tweaking settings to ensure smooth floor playability
+and built a custom OS environment to run retro games.</p>
+      </details>
+      <details>
+        <summary>Brun Coffee</summary>
+        <p class="meta">Barista, Specialty Coffee + F&B Intern [jul '26 - sep '26]</p>
+        <p>Mastered coffee brewing science and full-spectrum F&B service
+operations in real-time fast-paced café shifts.
+Dialed in espresso shots, mastered precision pour-over techniques,
+prepared baked goods, matcha, crafted specialty beverages, and
+custom café recipes.</p>
+      </details>
+	  <details>
+        <summary>Zolives</summary>
+        <p class="meta">Tabletop, TCG Specialist and Manga Curator [nov '23 - apr '25]</p>
+        <p>Completed foundational onboarding and customer-facing floor
+training at House of Games before transitioning into full operations at
+Zolives.
+Coached guests through complex tabletop mechanics, hosted live
+game sessions, and drove TCG community-building initiatives at
+major industry events in Bangalore.
+Curated manga lists and managed and administered the café's manga
+collection and TCG programs while building an active network across
+local anime and gaming communities.</p>
+      </details>
+    </section>
+
+    <section id="panel-contact" class="panel">
+      <p><span class="prompt">$</span> echo $LINKS</p>
+      <p>
+        <a href="https://github.com/0xhyprlarp" target="_blank" rel="noreferrer">github</a> ·
+        <a href="mailto:em3ryriviere@gmail.com">email</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

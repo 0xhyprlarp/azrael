@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #000000;
+  --color-panel: #0a0a0a;
+  --color-crimson: #ff1e1e;
+  --color-ash: #8a8a8a;
+  --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+}
+
+::selection {
+  background: var(--color-crimson);
+  color: var(--color-void);
+}
